@@ -4,6 +4,16 @@ An end-to-end sports analytics project using IPL ball-by-ball data from Cricshee
 
 The project uses Python for data extraction and transformation, SQLite for relational storage, and SQL for cricket-focused analysis. A Power BI dashboard is planned as the next stage of the project.
 
+## Data Summary
+| Item | Count |
+|---|---|
+| Matches | 1,243 |
+| Ball-by-ball deliveries | 295,732 |
+| Seasons | 19 (2007/08 - 2026) |
+| Players | 811 |
+| Teams | 15 |
+| Venues | 41 |
+
 ## Project Overview
 
 This project processes IPL match JSON files and transforms the raw ball-by-ball data into a structured relational data model.
@@ -225,6 +235,20 @@ RANK() OVER (
     ORDER BY runs DESC
 )
 ```
+## Sample Findings
+
+| Question | Result |
+|---|---|
+| Highest run scorer | V Kohli, 9,346 runs |
+| Next highest | RG Sharma (7,331), S Dhawan (6,769), DA Warner (6,567), KL Rahul (5,828) |
+| Most wickets (bowler-credited) | YS Chahal, 233 wickets |
+| Next highest | B Kumar (226), SP Narine (209), PP Chawla (192), JJ Bumrah (190) |
+| Most match wins | Mumbai Indians, 155 wins |
+| Next highest | Chennai Super Kings (148), Royal Challengers Bengaluru (143), Kolkata Knight Riders (140), Punjab Kings (126) |
+| Does winning the toss help? | Toss winners won 628 of 1,218 decided matches (51.6%), only a slight edge |
+| Highest-scoring venue (30+ matches) | Arun Jaitley Stadium, about 359 runs per match |
+
+*Wickets exclude run-outs, retirements and obstructing the field. Run totals are from `fact_ball_by_ball`.*
 
 ## 5. Power BI
 
@@ -255,6 +279,12 @@ Some of the questions this project aims to answer:
 * Which bowlers have the best economy?
 * Who are the top players in each season?
 * How does player performance change across seasons?
+
+## How to Run
+1. Install dependencies: `pip install pandas`
+2. Download IPL JSON files from Cricsheet into the `dataset/` folder
+3. Run: `python src/main.py`
+4. The pipeline creates `ipl_analytics.db` and exports CSVs to `output/`
 
 ## Project Structure
 
